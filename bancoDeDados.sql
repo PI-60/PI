@@ -276,6 +276,16 @@ SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 
 -- -----------------------------------------------------
+-- Table `ifsc60`.`imagens_galeria`
+-- -----------------------------------------------------
+
+ CREATE TABLE imagens_galeria (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    caminho VARCHAR(255) NOT NULL,
+    data_upload TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- -----------------------------------------------------
 -- Data for table `ifsc60`.`usuario`
 -- -----------------------------------------------------
 START TRANSACTION;
@@ -432,6 +442,19 @@ INSERT INTO `ifsc60`.`oficina_acontece_dia` (`oficina_idOficina`, `dia_dtOficina
 
 COMMIT;
 
+<<<<<<< HEAD
+=======
+
+
+INSERT INTO imagens_galeria (caminho)
+VALUES('/uploads/galeria/imgBase6.jpg'),
+('/uploads/galeria/imgBase5.jpg'),
+('/uploads/galeria/imgBase4.jpg'),
+('/uploads/galeria/imgBase3.jpg'),
+('/uploads/galeria/imgBase2.JPG'),
+ ('/uploads/galeria/imgBase.png');
+
+>>>>>>> galeria
 
 -- -----------------------------------------------------
 -- FREQUÊNCIA: chave de participa passa a incluir a oficina
