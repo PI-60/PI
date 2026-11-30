@@ -544,7 +544,7 @@ nav.main-nav a:hover::after{
 .mat {
   flex: 0 0 520px !important;
   width: 520px !important;
-  height: 480px !important;
+  height: 300px !important;
 }
 
 .mat img {

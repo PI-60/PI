@@ -438,7 +438,14 @@ COMMIT;
 
 
 INSERT INTO imagens_galeria (caminho)
-VALUES ('/uploads/galeria/imgBase.png');
+VALUES('/uploads/galeria/imgBase6.jpg'),
+('/uploads/galeria/imgBase5.jpg'),
+('/uploads/galeria/imgBase4.jpg'),
+('/uploads/galeria/imgBase3.jpg'),
+('/uploads/galeria/imgBase2.JPG'),
+ ('/uploads/galeria/imgBase.png');
+
+
 -- -----------------------------------------------------
 -- FREQUÊNCIA: chave de participa passa a incluir a oficina
 -- (permite lançar duas oficinas que acontecem no mesmo dia)
