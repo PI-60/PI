@@ -767,12 +767,18 @@ body {
 }
 
 .legenda-cor.presente {
-    background: #34c759;
+    background: #57da77;
 }
 
+
 .legenda-cor.ausente {
-    background: #fff6cc;
-    border: 1px solid #f0d97a;
+    background: #e44c4c;
+   
+}
+
+.legenda-cor.nao-cadastrada{
+ background: #fff5c7;
+
 }
 
 .planilha-vazia {
@@ -878,13 +884,19 @@ body {
 }
 
 .celula.presente {
-    background: #34c759;
+    background: #57da77;
     color: #ffffff;
 }
 
 .celula.ausente {
-    background: #fff6cc;
+    background: #e44c4c;
 }
+
+.planilha .celula.nao-cadastrada {
+    background-color: #fff5c7;
+}
+
+/*#fff6cc; */
 
 .planilha .col-total {
     text-align: center;

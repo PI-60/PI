@@ -40,7 +40,7 @@ router.get('/frequencia', async (req, res) => {
 
     const opcoes = linhas.map(l => ({
       valor: `${l.idOficina}|${l.data}`,
-      rotulo: `${l.titulo} - ${l.dataBr}${l.lancada ? ' (já lançada)' : ''}`,
+      rotulo: `${l.titulo} - ${l.dataBr}${l.lancada ? ' (Cadastrada)' : ''}`,
       lancada: !!l.lancada
     }));
 
@@ -145,16 +145,27 @@ router.get('/frequencia/planilha', async (req, res) => {
     const [registros] = await db.query(
       `SELECT idParticipante,
               oficina_idOficina AS idOficina,
-              DATE_FORMAT(dia_dtOficinaDia, '%Y-%m-%d') AS data
+              DATE_FORMAT(dia_dtOficinaDia, '%Y-%m-%d') AS data,
+              frequencia
          FROM participa
-        WHERE frequencia = 1`
+        WHERE frequencia IS NOT NULL`
     );
+    const presentes = registros
+      .filter(r => Number(r.frequencia) === 1)
+      .map(r => `${r.idParticipante}|${r.idOficina}|${r.data}`);
 
-    res.json({
+    const faltantes = registros
+      .filter(r => Number(r.frequencia) === 0)
+      .map(r => `${r.idParticipante}|${r.idOficina}|${r.data}`);
+
+      res.json({
       participantes,
       atividades,
-      presencas: registros.map(r => `${r.idParticipante}|${r.idOficina}|${r.data}`)
-    });
+      presencas: {
+        presentes,
+        faltantes
+      }
+});
   } catch (erro) {
     console.error(erro);
     res.status(500).json({ erro: 'Erro ao carregar a planilha.' });

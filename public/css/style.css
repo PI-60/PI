@@ -154,6 +154,11 @@ nav.main-nav a:hover::after{
   right:0; 
 } 
 
+
+.sidebar-nav a.active {
+    background-color: #f0eafa;
+    color: #8052c5;
+}
 /* ================= BOTÕES ================= */ 
 
 .btn{ 
