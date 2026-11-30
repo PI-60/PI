@@ -2,6 +2,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/styleLogado.css">
+<link rel="stylesheet" href="./css/style.css">
+<script src="/js/telaGaleria.js" defer></script>
+
+
 
   {{#if (eq mensagem "sucesso")}}
     <script>
@@ -109,14 +113,16 @@
       <p>Momentos de troca, aprendizado e convívio entre os participantes.</p>
     </div>
 
+    <!-- carrossel -->
     <div class="oficinas-grid">
-      <div class="oficina a">
-        <img src="./assets/v70_110.png" alt="Oficina de artesanato">
-        <div class="oficina-caption">Oficina de artesanato<span>Atividades manuais em grupo</span></div>
-      </div>
-      <div class="oficina b">
-        <img src="./assets/v70_111.png" alt="Oficina de bem-estar">
-        <div class="oficina-caption">Oficina de bem-estar<span>Cuidado com corpo e mente</span></div>
+      <div class="container-slider">
+        <button class="prev-button" aria-label="Anterior"></button>
+
+        <div class="viewport">
+          <div class="container-images" id="carrosselImagens"></div>
+        </div>
+
+        <button class="next-button" aria-label="Próximo"></button>
       </div>
     </div>
   </div>
