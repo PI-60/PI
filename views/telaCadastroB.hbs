@@ -157,7 +157,6 @@
                             >
                         {{/if}}
 
-                        
 <select
     id="tipoU"
     class="select"
@@ -169,7 +168,6 @@
         Selecione o tipo de Usuário
     </option>
 
-    
     {{#if ehCoordenador}}
         <option value="bolsista">Bolsista</option>
         <option value="participante">Participante</option>
@@ -194,44 +192,38 @@
     </select>
 </div>
 
-                {{/unless}}
+             {{/unless}}
 
-                <!-- botão de cadastro, tipo submit (form) -->
-                {{#if ehCoordenador}}
-    {{#if usuario.bolsista}}
-        {{#unless usuario.administrador}}
-            <div class="campo-checkbox-admin">
-                <label>
-                    <input
-                        type="checkbox"
-                        name="tornarAdministrador"
-                        value="1"
-                    >
-                    Tornar administrador
-                </label>
-            </div>
-        {{/unless}}
-    {{/if}}
+<!-- CHECKBOX DE ADMINISTRADOR -->
+{{#if usuario.bolsista}}
+    <div class="campo-checkbox-admin">
+        <label>
+            <input
+                type="checkbox"
+                name="tornarAdministrador"
+                value="1"
+                {{#if usuario.administrador}}checked{{/if}}
+            >
+            Tornar administrador
+        </label>
+    </div>
 {{/if}}
 
-                <button type="submit" class="button">
-                    {{#if editandoUsuario}}
-                        SALVAR 
-                    {{else}}
-                        {{#if participante}}
-                              SALVAR
-                        {{else}}
-                            CADASTRAR
-                        {{/if}}
-                    {{/if}}
-                </button>
+<!-- BOTÃO SALVAR -->
+<button type="submit" class="button">
+    {{#if editandoUsuario}}
+        SALVAR
+    {{else}}
+        {{#if participante}}
+            SALVAR
+        {{else}}
+            CADASTRAR
+        {{/if}}
+    {{/if}}
+</button>
 
-            </div>
-                </form>
+</div>
+</form>
 
-        
-
-
-
-    </section>
+</section>
 </main>

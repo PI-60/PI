@@ -78,13 +78,13 @@ router.get('/usuarios', exigirLogin, async (req, res) => {
 
             ORDER BY nome
         `);
-        return res.render('telaUsuario', {
-            layout: 'layouts/telasNavegacao',
-            usuarios,
-            ehCoordenador,
-            ehAdministrador
-        });
-
+      return res.render('telaUsuario', {
+    layout: 'layouts/mainLogado',
+    usuarios,
+    ehCoordenador,
+    ehAdministrador,
+    mensagem: req.query.mensagem
+});
     } catch (erro) {
         console.error('Erro ao listar usuários:', erro);
         return res.status(500).send('Erro ao carregar a lista de usuários.');
@@ -393,32 +393,46 @@ router.post(
                     ]
                 );
 
-                if (concederAdministrador) {
-                    const [bolsistas] = await db.execute(
-                        'SELECT email FROM bolsista WHERE email = ?',
-                        [email]
-                    );
+                const [bolsistas] = await db.execute(
+    'SELECT email FROM bolsista WHERE email = ?',
+    [email]
+);
 
-                    if (bolsistas.length === 0) {
-                        await db.rollback();
+if (bolsistas.length > 0) {
 
-                        return res.status(400).send(
-                            'Somente bolsistas podem receber essa permissão.'
-                        );
-                    }
+    if (concederAdministrador) {
 
-                    const [administradores] = await db.execute(
-                        'SELECT email FROM administrador WHERE email = ?',
-                        [email]
-                    );
+        const [administradores] = await db.execute(
+            'SELECT email FROM administrador WHERE email = ?',
+            [email]
+        );
 
-                    if (administradores.length === 0) {
-                        await db.execute(
-                            'INSERT INTO administrador (email) VALUES (?)',
-                            [email]
-                        );
-                    }
-                }
+        if (administradores.length === 0) {
+
+            const [totalAdministradores] = await db.execute(
+                'SELECT COUNT(*) AS total FROM administrador'
+            );
+
+            if (totalAdministradores[0].total >= 5) {
+                await db.rollback();
+
+                return res.redirect('/usuarios?mensagem=limiteAdministradores');
+            }
+
+            await db.execute(
+                'INSERT INTO administrador (email) VALUES (?)',
+                [email]
+            );
+        }
+
+    } else {
+
+        await db.execute(
+            'DELETE FROM administrador WHERE email = ?',
+            [email]
+        );
+    }
+}
 
                 await db.commit();
 

@@ -4,6 +4,8 @@ import db from '../database.js';
 
 const router = express.Router();
 // Bloqueia bolsistas nas operações de manutenção de participantes
+
+// Bloqueia somente quem é bolsista e NÃO é administrador ou coordenador
 async function bloquearBolsista(req, res, next) {
 
     if (!req.session.usuario) {
@@ -13,12 +15,27 @@ async function bloquearBolsista(req, res, next) {
     try {
         const email = req.session.usuario.email;
 
-        const [resultado] = await db.query(
+        const [administrador] = await db.query(
+            'SELECT email FROM administrador WHERE email = ?',
+            [email]
+        );
+
+        const [coordenador] = await db.query(
+            'SELECT email FROM coordenador WHERE email = ?',
+            [email]
+        );
+
+        // Administrador ou coordenador tem permissão
+        if (administrador.length > 0 || coordenador.length > 0) {
+            return next();
+        }
+
+        const [bolsista] = await db.query(
             'SELECT email FROM bolsista WHERE email = ?',
             [email]
         );
 
-        if (resultado.length > 0) {
+        if (bolsista.length > 0) {
             return res.status(403).send(`
                 <h1>Acesso negado</h1>
                 <p>Você não tem permissão para editar ou excluir participantes.</p>
@@ -29,7 +46,7 @@ async function bloquearBolsista(req, res, next) {
         return next();
 
     } catch (erro) {
-        console.error('Erro ao verificar permissão do bolsista:', erro);
+        console.error('Erro ao verificar permissão:', erro);
         return res.status(500).send('Erro ao verificar permissão.');
     }
 }
@@ -219,24 +236,43 @@ router.get('/participantes', async (req, res) => {
         );
 
           // Verifica se o usuário logado é bolsista
+
+const email = req.session.usuario.email;
+
 const [resultadoBolsista] = await db.query(
     'SELECT email FROM bolsista WHERE email = ?',
-    [req.session.usuario.email]
+    [email]
 );
 
-const ehBolsista = resultadoBolsista.length > 0;
+const [resultadoAdministrador] = await db.query(
+    'SELECT email FROM administrador WHERE email = ?',
+    [email]
+);
+
+const [resultadoCoordenador] = await db.query(
+    'SELECT email FROM coordenador WHERE email = ?',
+    [email]
+);
+
+const ehBolsista =
+    resultadoBolsista.length > 0 &&
+    resultadoAdministrador.length === 0 &&
+    resultadoCoordenador.length === 0;
 
 res.render('telaParticipante', {
     layout: 'layouts/telasNavegacao',
     participantes,
     ehBolsista
+    
+    
 });
 
     } catch (erro) {
-        console.error(erro);
+        console.error('Erro ao buscar participantes:', erro);
         res.status(500).send('Erro ao buscar participantes');
     }
 });
+
 
 
 // ============================
