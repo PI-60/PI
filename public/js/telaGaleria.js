@@ -8,19 +8,24 @@ const imagemAmpliada = document.getElementById("imagemAmpliada");
 const dataImagem = document.getElementById("dataImagem");
 const horaImagem = document.getElementById("horaImagem");
 const fecharModal = document.getElementById("fecharModal");
+const botaoExcluir = document.getElementById("excluirImagem");
+
+// imagem que está aberta no modal (usada pelo botão de excluir)
+let imagemSelecionada = null;
 
 // CARROSSEL (página inicial)
 const carrosselImagens = document.getElementById("carrosselImagens");
 
 /* ---------------- GALERIA (só roda na página da galeria) ---------------- */
 
-function adicionarImagemNaTela(caminho, dataUpload) {
+function adicionarImagemNaTela(id, caminho, dataUpload) {
     const item = document.createElement("div");
     item.classList.add("imagem-item");
 
     const imagem = document.createElement("img");
     imagem.src = caminho;
     imagem.alt = "Imagem da galeria";
+    imagem.dataset.id = id;
     imagem.dataset.data = dataUpload || "";
 
     item.appendChild(imagem);
@@ -34,7 +39,7 @@ async function carregarImagens() {
 
         galeria.innerHTML = "";
         imagens.forEach(function (item) {
-            adicionarImagemNaTela(item.caminho, item.data_upload);
+            adicionarImagemNaTela(item.id, item.caminho, item.data_upload);
         });
     } catch (erro) {
         console.error("Erro ao carregar imagens:", erro);
@@ -64,6 +69,7 @@ if (galeria) {
 
                 if (resultado.sucesso) {
                     adicionarImagemNaTela(
+                        resultado.imagem.id,
                         resultado.imagem.caminho,
                         resultado.imagem.data_upload
                     );
@@ -83,6 +89,7 @@ if (galeria) {
         const imagem = event.target.closest(".imagem-item img");
         if (!imagem) return;
 
+        imagemSelecionada = imagem;
         imagemAmpliada.src = imagem.src;
         const data = imagem.dataset.data;
 
@@ -105,6 +112,37 @@ if (galeria) {
     if (fecharModal) {
         fecharModal.addEventListener("click", function () {
             modal.close();
+        });
+    }
+
+    if (botaoExcluir) {
+        botaoExcluir.addEventListener("click", async function () {
+            if (!imagemSelecionada) return;
+
+            const confirmou = confirm("Tem certeza de que deseja excluir esta imagem? Ela será apagada da galeria definitivamente.");
+            if (!confirmou) return;
+
+            botaoExcluir.disabled = true;
+
+            try {
+                const resposta = await fetch("/imagens/" + imagemSelecionada.dataset.id, {
+                    method: "DELETE"
+                });
+                const resultado = await resposta.json();
+
+                if (resultado.sucesso) {
+                    imagemSelecionada.closest(".imagem-item").remove();
+                    imagemSelecionada = null;
+                    modal.close();
+                } else {
+                    alert(resultado.erro || "Não foi possível excluir a imagem.");
+                }
+            } catch (erro) {
+                console.error("Erro ao excluir imagem:", erro);
+                alert("Erro ao excluir imagem.");
+            }
+
+            botaoExcluir.disabled = false;
         });
     }
 

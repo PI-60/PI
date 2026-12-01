@@ -4,6 +4,7 @@ import multer from "multer";
 import path from "path";
 import { fileURLToPath } from "url";
 import { randomUUID } from "crypto";
+import fs from "fs/promises";
 
 import pool from "../database.js";
 
@@ -143,6 +144,54 @@ router.get("/listar-imagens", async function(req, res) {
         res.status(500).json({
             erro: "Erro ao carregar imagens."
         });
+
+    }
+
+});
+
+// ROTA PARA EXCLUIR UMA IMAGEM (apaga do banco e o arquivo da pasta uploads)
+router.delete("/imagens/:id", async function(req, res) {
+
+    if (!req.session.usuario) {
+        return res.status(401).json({ sucesso: false, erro: "Faça login para excluir imagens." });
+    }
+
+    try {
+
+        const [imagens] = await pool.execute(
+            "SELECT caminho FROM imagens_galeria WHERE id = ?",
+            [req.params.id]
+        );
+
+        if (imagens.length === 0) {
+            return res.status(404).json({ sucesso: false, erro: "Imagem não encontrada." });
+        }
+
+        await pool.execute(
+            "DELETE FROM imagens_galeria WHERE id = ?",
+            [req.params.id]
+        );
+
+        // apaga o arquivo; usa só o nome do arquivo para não sair da pasta da galeria
+        const nomeArquivo = path.basename(imagens[0].caminho);
+        const caminhoArquivo = path.join(__dirname, "../public/uploads/galeria", nomeArquivo);
+
+        try {
+            await fs.unlink(caminhoArquivo);
+        } catch (erroArquivo) {
+            // se o arquivo já não existir, o registro do banco já foi apagado mesmo assim
+            if (erroArquivo.code !== "ENOENT") {
+                console.error("Erro ao apagar arquivo da imagem:", erroArquivo);
+            }
+        }
+
+        res.json({ sucesso: true });
+
+    } catch (erro) {
+
+        console.error("Erro ao excluir imagem:", erro);
+
+        res.status(500).json({ sucesso: false, erro: "Erro ao excluir imagem." });
 
     }
 

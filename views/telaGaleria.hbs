@@ -34,7 +34,7 @@
         </div>
 
         <button id="adicionarImagem">
-            + Adicionar imagem
+            + ADICIONAR IMAGEM
         </button>
 
         <input type="file" id="inputImagem" accept="image/*" hidden >
@@ -48,7 +48,8 @@
             <img 
                 src="{{caminho}}" 
                 alt="Imagem da galeria"
-                   data-data="{{data_upload}}"
+                data-id="{{id}}"
+                data-data="{{data_upload}}"
             >
         </div>
 
@@ -77,6 +78,11 @@
             <strong>Horário:</strong>
             <span id="horaImagem"></span>
         </p>
+
+        <button type="button" id="excluirImagem" class="botao-excluir-imagem">
+            <i class="bi bi-trash"></i>
+            Excluir imagem
+        </button>
 
     </div>
 
