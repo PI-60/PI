@@ -203,6 +203,8 @@ router.post('/cadastroat', bloquearBolsista, async (req, res) => {
 
     console.log(req.body)
 
+
+    ///ouu
     try {
         // ALTERAR oficina existente
 
@@ -220,6 +222,9 @@ router.post('/cadastroat', bloquearBolsista, async (req, res) => {
                 'DELETE FROM usuario_monitora_oficina WHERE oficina_idOficina = ?',
                 [idOficina]
             );
+              await db.execute
+                await db.query('DELETE FROM participa WHERE idOficina = ?',
+                 [idOficina]);
 
         } else {
 
@@ -323,12 +328,14 @@ router.post('/atividades/:id/excluir', bloquearBolsista, async (req, res) => {
     }
     try {
         await db.beginTransaction();
+        await db.query('DELETE FROM participa WHERE oficina_idOficina = ?', [req.params.id]);  
         // deleta da tabela usurario monitora onde o id da oficina for tal..
         await db.query('DELETE FROM usuario_monitora_oficina WHERE oficina_idOficina = ?', [req.params.id]);
         // deleta da tabela ofcina acontece dua onde for a id da ofocina..
         await db.query('DELETE FROM oficina_acontece_dia WHERE oficina_idOficina = ?', [req.params.id]);
         // por final aafar a oficina da tabela ofiicna
         await db.query('DELETE FROM oficina WHERE idOficina = ?', [req.params.id]);
+          
         await db.commit();
 
         res.redirect('/atividades?mensagem=atividadeExcluida');

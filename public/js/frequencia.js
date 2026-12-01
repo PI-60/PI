@@ -131,7 +131,7 @@ form.addEventListener('submit', async (e) => {
     const opt = selOficina.querySelector(`option[value="${selOficina.value}"]`);
     if (opt) {
       opt.disabled = true;
-      opt.textContent += ' (já lançada)';
+      opt.textContent += ' (Cadastrada)';
     }
 
     mostrarMensagem(resultado.mensagem, 'sucesso');
@@ -177,7 +177,8 @@ function montarPlanilha({ participantes, atividades, presencas }) {
     return '<p class="planilha-vazia">Nenhuma atividade ou participante cadastrado ainda.</p>';
   }
 
-  const presentes = new Set(presencas);
+  const presentes = new Set(presencas.presentes);
+  const faltantes = new Set(presencas.faltantes);
 
   const cabecalho = atividades.map((a) => `
     <th class="col-atividade">
@@ -188,11 +189,16 @@ function montarPlanilha({ participantes, atividades, presencas }) {
   const linhasTabela = participantes.map((p, i) => {
     let total = 0;
     const celulas = atividades.map((a) => {
-      if (presentes.has(`${p.idParticipante}|${a.idOficina}|${a.data}`)) {
+      // chave vira uma constante
+      const chave = `${p.idParticipante}|${a.idOficina}|${a.data}`;
+      if (presentes.has(chave)) {
         total++;
-        return '<td class="celula presente" title="Presente">✓</td>';
+        return '<td class="celula presente" title="Presente"></td>';
       }
-      return '<td class="celula ausente"></td>';
+      if (faltantes.has(chave)){
+      return '<td class="celula ausente" title="Faltante"></td>';
+    }
+      return '<td class="celula nao-cadastrada" title="Não cadastrada"></td>';
     }).join('');
 
     return `
@@ -212,7 +218,7 @@ function montarPlanilha({ participantes, atividades, presencas }) {
             <th class="col-num">#</th>
             <th class="col-nome">Participante</th>
             ${cabecalho}
-            <th class="col-total">Total</th>
+            <th class="col-total">Total de presenças</th>
           </tr>
         </thead>
         <tbody>${linhasTabela}</tbody>
