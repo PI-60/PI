@@ -442,8 +442,6 @@ INSERT INTO `ifsc60`.`oficina_acontece_dia` (`oficina_idOficina`, `dia_dtOficina
 
 COMMIT;
 
-<<<<<<< HEAD
-=======
 
 
 INSERT INTO imagens_galeria (caminho)
@@ -454,7 +452,6 @@ VALUES('/uploads/galeria/imgBase6.jpg'),
 ('/uploads/galeria/imgBase2.JPG'),
  ('/uploads/galeria/imgBase.png');
 
->>>>>>> galeria
 
 -- -----------------------------------------------------
 -- FREQUÊNCIA: chave de participa passa a incluir a oficina
