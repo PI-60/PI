@@ -360,11 +360,15 @@ window.location.href = `/usuarios?mensagem=${dados.mensagem}`;
     texto: 'Usuário reativado com sucesso!',
     tipo: 'sucesso'
     },
+erro: {
+    texto: 'Não foi possível realizar essa operação.',
+    tipo: 'erro'
+},
 
-        erro: {
-            texto: 'Não foi possível realizar essa operação.',
-            tipo: 'erro'
-        }
+limiteAdministradores: {
+    texto: 'Limite atingido! O sistema permite no máximo 5 administradores.',
+    tipo: 'erro'
+}
         
     };
 
