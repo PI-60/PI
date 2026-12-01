@@ -79,7 +79,7 @@ router.get('/usuarios', exigirLogin, async (req, res) => {
             ORDER BY nome
         `);
         return res.render('telaUsuario', {
-            layout: 'layouts/mainLogado',
+            layout: 'layouts/telasNavegacao',
             usuarios,
             ehCoordenador,
             ehAdministrador
@@ -160,7 +160,7 @@ router.get('/usuarios/desativados', exigirLogin, async (req, res) => {
         `);
 
         return res.render('telaUsuariosDesativados', {
-            layout: 'layouts/mainLogado',
+            layout: 'layouts/telasNavegacao',
             usuarios,
             ehCoordenador,
             ehAdministrador
