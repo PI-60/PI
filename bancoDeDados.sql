@@ -445,8 +445,7 @@ COMMIT;
 
 
 INSERT INTO imagens_galeria (caminho)
-VALUES('/uploads/galeria/imgBase6.jpg'),
-('/uploads/galeria/imgBase5.jpg'),
+VALUES('/uploads/galeria/imgBase5.jpg'),
 ('/uploads/galeria/imgBase4.jpg'),
 ('/uploads/galeria/imgBase3.jpg'),
 ('/uploads/galeria/imgBase2.JPG'),
