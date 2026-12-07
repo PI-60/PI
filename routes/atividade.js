@@ -223,7 +223,7 @@ router.post('/cadastroat', bloquearBolsista, async (req, res) => {
                 [idOficina]
             );
               await db.execute
-                await db.query('DELETE FROM participa WHERE idOficina = ?',
+                await db.query('DELETE FROM participa WHERE oficina_idOficina = ?',
                  [idOficina]);
 
         } else {

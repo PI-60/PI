@@ -7,7 +7,9 @@ const db = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || 'pi.2026',
-    database: process.env.DB_NAME || 'ifsc60'
+    database: process.env.DB_NAME || 'ifsc60',
+    allowPublicKeyRetrieval: true
+
 });
 
 console.log(`Conectado ao banco de dados ${process.env.DB_NAME || 'ifsc60'}!`);
